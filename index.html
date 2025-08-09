@@ -3,18 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thanai's To-Do App</title>
+    <title>Zen To-Do — Fast, Minimal To-Do List</title>
+    <meta name="description" content="Zen To-Do is a fast, minimal to-do list app to capture, organize, and complete tasks with ease." />
     <link rel="stylesheet" href="App.css">
 </head>
 <body>
-    <div class="app">
-        <h1>My To-Do List</h1>
-        <div class="input-section">
-            <input type="text" id="taskInput" placeholder="Enter a new task...">
-            <button id="addBtn">Add</button>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Tasks</h1>
+                <p class="card-description">Capture, organize, and complete your todos.</p>
+            </div>
+            
+            <div class="card-content">
+                <form id="todo-form" class="todo-input">
+                    <input 
+                        type="text" 
+                        id="todo-input" 
+                        placeholder="Add a new task..." 
+                        aria-label="Add a new task"
+                        class="input"
+                    />
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+                
+                <div id="todo-list-container">
+                    <ul id="todo-list" class="todo-list"></ul>
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        <div class="empty-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 6h13"/>
+                                <path d="M8 12h13"/>
+                                <path d="M8 18h13"/>
+                                <path d="M3 6h.01"/>
+                                <path d="M3 12h.01"/>
+                                <path d="M3 18h.01"/>
+                            </svg>
+                        </div>
+                        <p class="empty-title">Your to-do list is empty</p>
+                        <p class="empty-subtitle">Add your first task to get started.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <div class="filter-bar">
+                    <div class="filter-buttons" role="tablist" aria-label="Filter tasks">
+                        <button class="btn btn-sm btn-secondary active" data-filter="all">All</button>
+                        <button class="btn btn-sm btn-secondary" data-filter="active">Active</button>
+                        <button class="btn btn-sm btn-secondary" data-filter="completed">Completed</button>
+                    </div>
+                    <div class="filter-info">
+                        <span id="items-left">0 items left</span>
+                        <button id="clear-completed" class="btn btn-sm btn-ghost" disabled>Clear completed</button>
+                    </div>
+                </div>
+            </div>
         </div>
-        <ul id="taskList"></ul>
     </div>
+    
     <script src="App.js"></script>
 </body>
 </html>
